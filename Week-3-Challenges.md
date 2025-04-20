@@ -119,7 +119,7 @@ always_ff @(posedge clk) begin
 end
 
 # Actual Implementation
-I asked chatGPT to implement this in verilog, and added the file to my github. The first iteration resulted in a timing issue where FSM transitioned too quickly between states. 
+I asked chatGPT to implement this in verilog, and added the file to my github. The first iteration resulted in a timing issue where FSM transitioned too quickly between states. It took about 10 back and forths for chatGPT to understand that it wasn't initializing the q table appropriately. This is the first time I REALLY pushed chatgpt to find it's problem and it found it eventually. It gives me a lot more confidence to let it push through issues! I should ask it to give it some output for itself to help debug because that was what eventually helped. Anyway the code is added. 
 
 
 
