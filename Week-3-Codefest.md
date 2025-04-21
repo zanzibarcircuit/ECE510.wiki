@@ -13,9 +13,7 @@ I have decided to accelerate both the dilated convolution and the additional mat
 ChatGPT suggested I use a combination of PyMTL3 and MyHDL and in the spirit of the class I decided why not. It's rationale was that I use PyMTL3 to write the convolution module and then use MyHDL to verify that the HW implementation works in the torch model. I then asked chatGPT to help me implement the the convolution block in PyMTL3. 
 
 ## 6 and 7
-I attempted to get a 1d convolution block
-[CF3.transcript.pdf](https://github.com/user-attachments/files/19830438/CF3.transcript.pdf)
- working in MyHDL but after a protracted conversation with chatgpt it couldn't implement this in HDL and match the output. Not sure why. 
+I attempted to get a 1d convolution block working in MyHDL but after a protracted conversation with chatgpt it couldn't implement this in HDL and match the output. Not sure why. 
 `def conv1d_reference(x, w, b=0):
     """
     Naive 1D convolution (no padding, stride=1).
@@ -32,4 +30,4 @@ I attempted to get a 1d convolution block
     return y
 `
 
-Anyway, to test my design flow, I had chatGPT generate a testbench and implement this in HDL. The attached files are in my github and for right now I think that's enough. 
+Anyway, to test my design flow, I had chatGPT generate a testbench and implement this in HDL. The attached files are in my github and here is the transcript with chatgpt [CF3.transcript.pdf](https://github.com/user-attachments/files/19830438/CF3.transcript.pdf).
