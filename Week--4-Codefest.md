@@ -11,7 +11,8 @@ This will be a toy(ish) example related to the real network but it will be essen
 ## Python implementation
 I had AI generate a python version of this first to compare it to. The code is below.
 
-``def leaky_relu(x, negative_slope=0.01):
+```python
+def leaky_relu(x, negative_slope=0.01):
     return np.where(x >= 0, x, x * negative_slope)
 
 def conv1d_residual_block(input_data, skip_data, weights):
@@ -37,5 +38,59 @@ def conv1d_residual_block(input_data, skip_data, weights):
             # Apply LeakyReLU activation
             output_data[out_ch, t] = leaky_relu(acc)
 
-    return output_data``
+    return output_data
+```
+
+For each time step, the filter is applied to each input channel, and then it is summed across all channels. A skip value is then summed with the sum across all channels and a leaky relu is applied. This is done for all channels. I tested this with a small example and it seems to work. Now let's try it in verilog.
+
+## Verilog implementation
+Below is the verilog implemenation. I feel like with each codefest I'm one step forward and two steps back. I finally have sort of understand how to get things going on my actual machine with visual studio code and I used iverilog this week to test the code chatGPT generated, but I'm spending all my time trying to figure out the tools that I'm not actually figuring out how the verilog code actually works. Iverilog (which chatGPT recommended) can only use verilog, not system verilog, which is what I should be using given it's the modern standard for FPGA design. I wasted a ton of time trying to get things going in my visual studio/iverilog combo with .v instead of .sv that I had almost no time to dig into the actual code which is below. 
+
+```verilog
+always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            for (i = 0; i < INPUT_CHANNELS; i = i + 1) begin
+                for (k = 0; k < KERNEL_SIZE; k = k + 1) begin
+                    window[i][k] <= 0;
+                end
+            end
+        end else begin
+            for (i = 0; i < INPUT_CHANNELS; i = i + 1) begin
+                window[i][2] <= window[i][1];
+                window[i][1] <= window[i][0];
+                window[i][0] <= input_data[i];
+            end
+        end
+    end
+
+    always @(*) begin
+        for (o = 0; o < OUTPUT_CHANNELS; o = o + 1) begin
+            mac_result[o] = 0;
+            for (i = 0; i < INPUT_CHANNELS; i = i + 1) begin
+                for (k = 0; k < KERNEL_SIZE; k = k + 1) begin
+                    mac_result[o] = mac_result[o] + window[i][k] * weights[o][i][k];
+                end
+            end
+        end
+    end
+
+    always @(posedge clk) begin
+        for (o = 0; o < OUTPUT_CHANNELS; o = o + 1) begin
+            result[o] = mac_result[o] + skip_data[o];
+            if (result[o] >= 0)
+                case (o)
+                    0: output_data_0 <= result[o][DATA_WIDTH-1:0];
+                    1: output_data_1 <= result[o][DATA_WIDTH-1:0];
+                endcase
+            else
+                case (o)
+                    0: output_data_0 <= result[o] >>> 6;
+                    1: output_data_1 <= result[o] >>> 6;
+                endcase
+        end
+    end
+
+endmodule
+```
+
 
