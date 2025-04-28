@@ -41,7 +41,11 @@ def conv1d_residual_block(input_data, skip_data, weights):
     return output_data
 ```
 
-For each time step, the filter is applied to each input channel, and then it is summed across all channels. A skip value is then summed with the sum across all channels and a leaky relu is applied. This is done for all channels. I tested this with a small example and it seems to work. Now let's try it in verilog.
+For each time step, the filter is applied to each input channel, and then it is summed across all channels. A skip value is then summed with the sum across all channels and a leaky relu is applied. This is done for all channels. I tested this with a small example and it seems to work. Giving me this output. 
+[[-0.13 -0.04 -0.03 21.  ]
+ [ 7.   14.   17.   11.  ]]
+
+Now let's try it in verilog.
 
 ## Verilog implementation
 Below is the verilog implemenation. I feel like with each codefest I'm one step forward and two steps back. I finally have sort of understand how to get things going on my actual machine with visual studio code and I used iverilog this week to test the code chatGPT generated, but I'm spending all my time trying to figure out the tools that I'm not actually figuring out how the verilog code actually works. Iverilog (which chatGPT recommended) can only use verilog, not system verilog, which is what I should be using given it's the modern standard for FPGA design. I wasted a ton of time trying to get things going in my visual studio/iverilog combo with .v instead of .sv that I had almost no time to dig into the actual code which is below. 
@@ -92,5 +96,17 @@ always @(posedge clk or posedge rst) begin
 
 endmodule
 ```
+The test bench it generated for me ran and gave this output. 
+
+`Time 5: output_data_0=x, output_data_1=x  (reset)
+Time 15: output_data_0=0, output_data_1=0
+Time 25: output_data_0=1, output_data_1=5
+Time 35: output_data_0=13, output_data_1=11
+Time 45: output_data_0=17, output_data_1=9`
+
+They aren't really close. chatGPT says it's because it's integer math rather than floating point but I need some time to make sense of that. THat's all the time I have for this but I am totally overwhelmed by the openness of this class. Every path I take leads me down 1000 more paths and I don't end up learning anything. I thought I had a good simple idea to implement but it's turning out to be anything but. 
+
+My code is in the main folder. 
 
 
+[CF4.transcript.pdf](https://github.com/user-attachments/files/19933470/CF4.transcript.pdf)
