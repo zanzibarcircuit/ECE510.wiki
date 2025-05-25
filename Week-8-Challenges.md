@@ -75,7 +75,7 @@ R44 row4 col4 16
 ```
 
 # Results
-The current at each output resistor gives us the following. Which perfectly aligns. I don't totally understand why we don't see the sneak paths here but that's a problem for another day. 
+The current at each output resistor gives us the following. Which perfectly aligns. I don't totally understand why we don't see the sneak paths here but that's a problem for another day. Refer to the colab note book W8_Challenge.ipynb for the implementation. 
 ```
 vb1#branch                       1.388034e+00
 vb2#branch                       8.380952e-01
