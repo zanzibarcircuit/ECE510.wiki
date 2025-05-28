@@ -23,6 +23,13 @@ Word 7: got=0xdead, exp=0xdead
 
 So it looks like it's working. The next step is to integrate it with the rest of the module. But first I need to go through and make sure my state machine is working. 
 
+# Ongoing Project
+I've decided to greatly reduce my network. I'm going to do a toy version of my final network and go through the workflow for that as my final project. This has proven to be challenging enough. I have tested all my layers and they all work correctly. The issue now is hooking them up with a statemachine. I've nearly completed that with all but the last layer implemented. My final network is
+
+relu(fc(4 latent))->upsample->relu(conv1)->relu(conv2)->relu(conv3)->spi->cpu
+
+When that is complete I'll hook up the spi interface and start testing some speeds. 
+
 
 
 
