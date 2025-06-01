@@ -1,8 +1,8 @@
 # Challenge 19 Binary LIF Neuron
-This week I chose challenge 19, which was to implement the LIF in system verilog. Because this was a relatively easy I chose this opportunity to try and do less vibe coding and learn how to do the sv a little more on my own.
+This week I chose Challenge 19, which was to implement the LIF in SystemVerilog. Because this was relatively easy, I chose this opportunity to try and do less vibe coding and learn how to do the SystemVerilog a little more on my own.
 
 ## Code
-The algorithm works as follows. If a spike is received it updates the current potential p to p(t) = lambda*p(t-1) + 1 else p(t) = lambda*p(t-1). In other words the potential is incremented by 1 if a spike is recieved otherwise it continues to reduce the potential by the leakage factor lambda. If the threshold exceeds some value then it sends an update spike and updates the current potentail back to it's reset value. The following is my code.
+The algorithm works as follows. If a spike is received, it updates the current potential p to p(t) = lambda*p(t-1) + 1; else p(t) = lambda*p(t-1). In other words, the potential is incremented by 1 if a spike is received; otherwise it continues to reduce the potential by the leakage factor lambda. If the threshold exceeds some value, then it sends an output spike and updates the current potential back to its reset value. The following is my code:
 
 ```verilog
 `timescale 1ns/1ps
@@ -49,13 +49,13 @@ module lif_neuron #(
   end
 
 endmodule
+```
 
-``` 
-
-The only particularly interesting thing about this is the multiplication. We do a normal multiplication to create a q8.8 number and then shift just take the middle 8 bits to make it q4.4. 
+The only particularly interesting thing about this is the multiplication. We do a normal multiplication to create a Q8.8 number and then just take the middle 8 bits to make it Q4.4.
 
 ## Test Bench
-I parameterized a task for my test bench that allowed me to inject a spike every n cycles over a total of m cycles. My code for that is below.
+I parameterized a task for my test bench that allowed me to inject a spike every n cycles over a total of m cycles. My code for that is below:
+
 ```verilog
   // send a 1 every `period` cycles, for `n_cycles` total
   task automatic periodic_spikes(input int period, input int n_cycles);
@@ -65,7 +65,7 @@ I parameterized a task for my test bench that allowed me to inject a spike every
     begin
       saw_spike = 0;
 
-      // assume DUT’s been reset already
+      // assume DUT's been reset already
       for (i = 1; i <= n_cycles; i++) begin
         // drive spike_in = 1 on exactly the 10th, 20th, 30th… cycle
         spike_in = (i % period == 0) ? 1'b1 : 1'b0;
@@ -78,18 +78,18 @@ I parameterized a task for my test bench that allowed me to inject a spike every
         
       end
       if (!saw_spike) begin
-        $display("[INFO] Didn't see spike for spike at every %0d cycles aftr %0d total sycles", period, n_cycles);
+        $display("[INFO] Didn't see spike for spike at every %0d cycles after %0d total cycles", period, n_cycles);
       end
       
     end
   endtask
 ```
 
- For my first case I sent in a spike every cycle and saw spiking every 16 cycles. For the second test case I sent in no spikes and saw no spikes on the output, as expected. The third test case I sent in a spike every 10 cycles on saw the first spike at my 55th cycle. For the fourth test case I sent in a spike at just the 500th cycle over 1000 cycles and never saw an output spike, also expected. My simulation output is below.
+For my first case, I sent in a spike every cycle and saw spiking every 16 cycles. For the second test case, I sent in no spikes and saw no spikes on the output, as expected. The third test case I sent in a spike every 10 cycles and saw the first spike at my 55th cycle. For the fourth test case, I sent in a spike at just the 500th cycle over 1000 cycles and never saw an output spike, also expected. My simulation output is below:
 
 ![image](https://github.com/user-attachments/assets/6841102f-da95-4d1a-97c7-1b6d4df22f59)
 
-I could change the frequency if I were to play with the reset level, threshold, and lambda values and I played with that a little bit but my baseline parameters were as follows.
+I could change the frequency if I were to play with the reset level, threshold, and lambda values, and I played with that a little bit, but my baseline parameters were as follows:
 
 ```verilog
   parameter signed [7:0] LAMBDA      = 8'sb0001_0100,  // 1.25 in Q4.4
@@ -97,4 +97,4 @@ I could change the frequency if I were to play with the reset level, threshold, 
   parameter signed [7:0] RESET_LEVEL = 8'sb0000_0000   // 0.0
 ```
 
-I'd be more interested to learn in how you can implement typical nns in this environment. I figure you'd have to encode your spatial domain stuff into the time domains. Like for pixel intensity maybe you do fewer spikes over a time period and dense spikes for a high intensity value. 
+I'd be more interested to learn how you can implement typical neural networks in this environment. I figure you'd have to encode your spatial domain stuff into the time domain. Like for pixel intensity, maybe you do fewer spikes over a time period for low intensity and dense spikes for a high intensity value.
