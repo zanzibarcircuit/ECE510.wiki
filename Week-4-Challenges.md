@@ -12,7 +12,7 @@ def fib(n):
         return fib(n-1) + fib(n-2)
 ```
 
-It's the function you'd use if you’re learning about recursion for the first time. It is **VERY SLOW**. I tested `fib(10)` and `fib(30)` and it took 167 ns and 166 ms, respectively. I also attempted to calculate `fib(50)` and `fib(80)` — and I've been running `fib(50)` for ~5 minutes already with no end in sight. I'll let it run for now while I work on my CUDA version, but I don't expect `fib(80)` to ever complete.
+It's the function you'd use if you're learning about recursion for the first time. It is **VERY SLOW**. I tested `fib(10)` and `fib(30)` and it took 167 ns and 166 ms, respectively. I also attempted to calculate `fib(50)` and `fib(80)` — and I've been running `fib(50)` for ~5 minutes already with no end in sight. I'll let it run for now while I work on my CUDA version, but I don't expect `fib(80)` to ever complete.
 
 # CUDA Kernel
 ## Overhead
@@ -51,7 +51,7 @@ __global__ void fib_kernel(int* output, int n) {
 }
 ```
 
-It's similar to what we saw in class with matrix operations. We have an `idx` to keep track of which Fibonacci number each thread is calculating. The function simply calculates the Fibonacci numbers from 2 up to `idx`. It’s the **non-recursive** implementation of Fibonacci.
+It's similar to what we saw in class with matrix operations. We have an `idx` to keep track of which Fibonacci number each thread is calculating. The function simply calculates the Fibonacci numbers from 2 up to `idx`. It's the **non-recursive** implementation of Fibonacci.
 
 ## Implementation
 The main function was:
@@ -85,7 +85,7 @@ In the main function, we define the `N` we will calculate and allocate memory on
 We call the kernel, and after completion, copy the output back to the CPU. Then we free up memory.
 
 ## Working in Colab
-To get this working in Colab, the above kernel and main had to be compiled as a `.cu` file and compiled using the Nvidia CUDA compiler (`nvcc`).
+To get this working in Colab, the above kernel and main had to be compiled as a `.cu` file and compiled using the NVIDIA CUDA compiler (`nvcc`).
 
 Unfortunately, **THIS DIDN'T WORK**!
 
@@ -118,11 +118,11 @@ print(f"Time taken: {end - start} seconds")
 print(cp.asnumpy(output))
 ```
 
-This was **a lot easier** than compiling myself. CuPy handled all the overhead, and I was able to calculate the times below for the various Nvidia GPUs.
+This was **a lot easier** than compiling myself. CuPy handled all the overhead, and I was able to calculate the times below for the various NVIDIA GPUs.
 
 Note that I also tried running it on TPUs, but that required a different process, and I wasn't able to get it working.
 
 The three GPUs (T4, P100, A100) were comparable for smaller Fibonacci numbers, but for larger calculations like `2^22`, the **A100** was by far the fastest.  
-It’s wild how fast these things are! I added my colab notebook into my main directory. 
+It's wild how fast these things are! I added my Colab notebook into my main directory. 
 
 ![image](https://github.com/user-attachments/assets/3a59e18f-e7ec-4c63-bf99-70c4eba1fcbb)
