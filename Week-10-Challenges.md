@@ -69,7 +69,11 @@ I_mem = V_mem / R_mem              # A
 
 ## Results
 
-With a 1 kHz, 1 V sine wave and the parameters specified above, the memristor shows modest resistance variation. The resistance change can be enhanced by adjusting parameters - for example, increasing the ion mobility by a factor of 10 produces significantly more resistance variation over time.
+With a 1 kHz, 1 V sine wave and the parameters specified above, the memristor shows modest resistance variation. The resistance change can be enhanced by adjusting parameters - for example, increasing the ion mobility by a factor of 10 produces significantly more resistance variation over time as seen below. 
+
+![image](https://github.com/user-attachments/assets/c9b35b27-05f2-41e1-a1e7-233dfc396b71)
+
+![image](https://github.com/user-attachments/assets/75a1c02e-ca58-4648-9735-ce66f900be5f)
 
 Key characteristics observed:
 - The memristor exhibits hysteretic behavior
